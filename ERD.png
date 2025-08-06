@@ -1,0 +1,75 @@
+erDiagram
+    departments ||--o{ teachers : "1-to-Many"
+    departments ||--o{ courses : "1-to-Many"
+    teachers ||--o{ courses : "1-to-Many"
+    students ||--o{ enrollments : "1-to-Many"
+    courses ||--o{ enrollments : "1-to-Many"
+    courses ||--o{ class_schedule : "1-to-Many"
+    enrollments ||--o{ attendance : "1-to-Many"
+    courses ||--|{ prerequisites : "Self-Referencing (Many-to-Many)"
+    
+    departments {
+        int department_id PK
+        varchar(50) department_name
+        varchar(50) location
+        decimal(12,2) budget
+    }
+    
+    teachers {
+        int teacher_id PK
+        varchar(50) first_name
+        varchar(50) last_name
+        varchar(100) email UNIQUE
+        date hire_date
+        int department_id FK
+        decimal(10,2) salary
+    }
+    
+    students {
+        int student_id PK
+        varchar(50) first_name
+        varchar(50) last_name
+        varchar(100) email UNIQUE
+        date enrollment_date
+        date date_of_birth
+        decimal(3,2) gpa
+    }
+    
+    courses {
+        int course_id PK
+        varchar(100) course_name
+        varchar(10) course_code UNIQUE
+        int credits
+        int department_id FK
+        int teacher_id FK
+    }
+    
+    enrollments {
+        int enrollment_id PK
+        int student_id FK
+        int course_id FK
+        date enrollment_date
+        char(2) grade
+        enum status
+    }
+    
+    class_schedule {
+        int schedule_id PK
+        int course_id FK
+        enum day_of_week
+        time start_time
+        time end_time
+        varchar(10) room_number
+    }
+    
+    attendance {
+        int attendance_id PK
+        int enrollment_id FK
+        date date
+        enum status
+    }
+    
+    prerequisites {
+        int course_id FK PK
+        int prerequisite_id FK PK
+    }

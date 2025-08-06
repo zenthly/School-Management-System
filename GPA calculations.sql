@@ -1,0 +1,1 @@
+SELECT AVG(gpa) FROM students;

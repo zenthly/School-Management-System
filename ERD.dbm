@@ -1,0 +1,8 @@
+// Save this as docs/ERD.dbm
+Table departments {
+  department_id integer [primary key]
+  department_name varchar(50)
+  location varchar(50)
+  budget decimal(12,2)
+}
+// [Add all other tables following the same format]
